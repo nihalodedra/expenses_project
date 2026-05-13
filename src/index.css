@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-white font-sans overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(176, 38, 255, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.08), transparent 25%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card border border-cardBorder backdrop-blur-md rounded-2xl p-6 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  }
+
+  .glass-card {
+    @apply bg-card border border-cardBorder backdrop-blur-md rounded-xl p-4 transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-white/20 shadow-[0_0_15px_rgba(0,240,255,0.15)] transform -translate-y-1;
+  }
+
+  .glass-input {
+    @apply w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition-all;
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden bg-white/5 border border-neonBlue/50 text-neonBlue px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-neonBlue/10 hover:shadow-[0_0_20px_rgba(0,240,255,0.4)];
+  }
+
+  .btn-glow {
+    @apply bg-gradient-to-r from-neonBlue to-neonPurple text-white px-6 py-3 rounded-lg font-medium shadow-[0_0_15px_rgba(0,240,255,0.5)] transition-all duration-300 hover:shadow-[0_0_25px_rgba(176,38,255,0.7)] hover:scale-105;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
